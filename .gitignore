@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+uploads/
+outputs/
+models/
+*.mp4
+*.mkv
+*.wav
+*.safetensors
+*.bin
+*.pt

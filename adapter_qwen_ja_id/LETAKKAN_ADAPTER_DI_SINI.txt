@@ -1,0 +1,2 @@
+Salin isi folder adapter_qwen_ja_id dari Colab ke sini
+(minimal: adapter_config.json dan adapter_model.safetensors).

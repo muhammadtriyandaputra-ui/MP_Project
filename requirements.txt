@@ -1,0 +1,8 @@
+flask>=3.0
+numpy
+torch>=2.3
+transformers>=4.45,<5
+peft>=0.13
+accelerate>=1.0
+faster-whisper>=1.1
+bitsandbytes>=0.44; platform_system != "Darwin"

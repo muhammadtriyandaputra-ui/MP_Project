@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SubJepang — Penerjemah Video</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">字</span> SubJepang</div>
+    <div class="head-right">
+      <span id="info" class="chip">Memeriksa...</span>
+      <button id="tema" class="icon" aria-label="Ganti tema terang/gelap">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Video Jepang, subtitle Indonesia.</h1>
+      <p>Diproses di komputer Anda: Whisper → Qwen2.5 + LoRA → subtitle.</p>
+    </section>
+
+    <div id="peringatan" class="warn" hidden></div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="video">Video</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="teks">Teks</button>
+    </nav>
+
+    <section id="tab-video">
+      <div id="panel-unggah" class="card">
+        <label id="drop" class="drop" tabindex="0">
+          <input type="file" id="file" accept=".mp4,.mov,.mkv,.webm,.avi,.m4v" hidden>
+          <span class="drop-icon">⬆</span>
+          <strong id="nama-file">Tarik video ke sini atau klik untuk memilih</strong>
+          <small>Disarankan 15–30 detik · maksimal 200 MB</small>
+        </label>
+        <button id="mulai" class="btn primary" disabled>Mulai terjemahkan</button>
+      </div>
+
+      <div id="panel-progres" class="card" hidden>
+        <ol class="steps">
+          <li>Transkripsi</li><li>Terjemahan</li><li>Render</li>
+        </ol>
+        <div class="bar"><div id="isi-bar"></div></div>
+        <p id="pesan" class="muted" aria-live="polite"></p>
+      </div>
+
+      <div id="panel-hasil" hidden>
+        <div class="grid">
+          <div class="card">
+            <div class="seg">
+              <button id="v-edit" class="active">Pratinjau edit</button>
+              <button id="v-render">Hasil render</button>
+            </div>
+            <video id="video" controls playsinline></video>
+            <div class="actions">
+              <a id="unduh-video" class="btn primary">Unduh video</a>
+              <a id="unduh-srt" class="btn">Unduh .SRT</a>
+              <button id="baru" class="btn">Video baru</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="row">
+              <h2>Subtitle</h2>
+              <button id="simpan" class="btn small" disabled>Simpan &amp; render ulang</button>
+            </div>
+            <p class="muted">Klik waktu untuk lompat, edit teks untuk memperbaiki terjemahan.</p>
+            <ul id="daftar"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-teks" hidden>
+      <div class="card">
+        <label for="teks-ja">Kalimat bahasa Jepang</label>
+        <textarea id="teks-ja" rows="3" maxlength="500" placeholder="今日は渋谷で友達とランチを食べます。"></textarea>
+        <div class="contoh">
+          <button>今日は渋谷で友達とランチを食べます。</button>
+          <button>このケーキは甘すぎなくてちょうどいい。</button>
+          <button>最後まで見てくれて本当にありがとう！</button>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="few" checked> Pakai few-shot</label>
+          <button id="terjemah" class="btn primary">Terjemahkan</button>
+        </div>
+        <div id="hasil-teks" class="output" aria-live="polite">Hasil terjemahan muncul di sini.</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="alert" hidden></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
